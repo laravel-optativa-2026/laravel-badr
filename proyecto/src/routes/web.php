@@ -48,3 +48,14 @@ Route::get('/employees/filter-year',
 Route::get('/products',        [ProductController::class, 'index'])->name('products.index');
 Route::get('/products/create', [ProductController::class, 'create'])->name('products.create');
 
+
+// routa del examen 
+
+use App\Http\Controllers\StudentController;
+
+Route::prefix('students')->group(function () {
+    Route::get('/by-id', [StudentController::class, 'byId'])->name('students.by-id');
+    Route::get('/by-lastname', [StudentController::class, 'byLastName'])->name('students.by-lastname');
+    Route::get('/filter-letter', [StudentController::class, 'startsWith'])->name('students.filter-letter');
+    Route::get('/filter-lastnames', [StudentController::class, 'inLastNames'])->name('students.filter-lastnames');
+});
